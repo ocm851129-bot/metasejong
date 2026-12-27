@@ -556,7 +556,7 @@ const ready = (async () => { try { if (window.metaBld) await window.metaBld.read
   if (D) { const set = (a, k) => { const v = D.lm[k]; if (v) { a[0] = v[0] / 10; a[1] = v[1] / 10; } }; BC[0] = 0; BC[1] = 0; set(HALL, 'hall'); HY = (D.lm.hall[2] || 26) / 10 + 1.2; set(PARK, 'park'); set(P_GOV, 'gov'); set(P_S51, 's51'); set(P_MSQ, 'msq'); set(P_LAKE, 'lake'); set(P_ARB, 'arbor'); set(P_LIB, 'lib'); set(P_ASM, 'asm');
     const b = LM.find(l => l.id === 'brt'); b.p = [D.lm.brt[0] / 10, D.lm.brt[1] / 10]; LM.find(l => l.id === 'hall').y = HY; LM.find(l => l.id === 'gov').y = 5; LM.find(l => l.id === 'lib').y = 3.5; }
   try { const EX = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/', js = src => new Promise((res, rej) => { const e = document.createElement('script'); e.src = src; e.onload = res; e.onerror = rej; document.head.appendChild(e); }); for (const f of ['shaders/CopyShader.js', 'shaders/LuminosityHighPassShader.js', 'postprocessing/EffectComposer.js', 'postprocessing/RenderPass.js', 'postprocessing/ShaderPass.js', 'postprocessing/UnrealBloomPass.js']) await js(EX + f); } catch (e) {} try { init(); return true; } catch (e) { console.error(e); host.classList.add('fail'); return false; } })();
-window.metaCity = {ready, select, LM, ZONES, enter: mvEnter, exit: mvExit, mv};
+window.metaCity = {ready, select, LM, ZONES, enter: mvEnter, exit: mvExit, mv, st};
 
 /* ---------- 기획도시 도식 + 거점 카드 ---------- */
 (() => { const el = $('#cityPlan'); if (!el) return; const p = (a, r) => { const q = ring(a, r); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); };
