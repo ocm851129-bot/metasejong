@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>메타인테리어</title>
+<title>메타세종 · 세종 스마트시티 플랫폼</title>
 <meta name="claude:search" content="메타인테리어가 설계한 가상의 IoT 스마트 백화점 메타 스퀘어의 홈페이지. 첫 화면은 3D 건물과 실사풍 매장 영상이 번갈아 나오는 두 장짜리 슬라이드이고, 아래로 이슈 다이어리 캐러셀, 팝업 캘린더, IoT 기술 구성, 층별 인테리어 콘셉트, 스페셜 플레이스, 에디트 스토리, 모먼츠 갤러리가 흰 바탕 에디토리얼 스타일로 이어집니다. 그 아래 메타인테리어의 서비스, 손그림과 사진을 CAD 도면과 3D 렌더로 바꾸는 도면 AI, 예시 베이커리 워크스루, 상담 신청이 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@300..900&family=Nanum+Pen+Script&display=swap">
@@ -43,7 +43,7 @@ body.far #c,body.far #dust{visibility:hidden}
 background:radial-gradient(52% 88% at 0 72%,rgba(5,13,32,.74),rgba(5,13,32,.4) 45%,rgba(5,13,32,0)),linear-gradient(rgba(5,13,32,.5),rgba(5,13,32,0) 24%),linear-gradient(0deg,rgba(5,13,32,.36),rgba(5,13,32,0) 20%)}
 body.walk .shade{opacity:1}
 </style>
-<div id="ld" aria-hidden="true"><div><h2 class="d" id="ldt">Meta Interior</h2><small>메타인테리어 · 세종</small></div></div>
+<div id="ld" aria-hidden="true"><div><h2 class="d" id="ldt">메타세종</h2><small>META SEJONG · 세종 스마트시티 플랫폼</small></div></div>
 <canvas id="c" aria-label="예시 공간 3D 워크스루"></canvas>
 <canvas id="dust"></canvas>
 <div class="shade"></div>
@@ -97,7 +97,7 @@ body.tour .hd{transform:translateY(-110%)}
 .hd nav.on{display:flex}.hd nav a{padding:14px}#menuB{display:block}.hd .btn{height:40px;font-size:14px;padding:0 14px}}
 </style>
 <header class="hd" id="hd">
-  <a class="brand" href="#top"><b class="d">Meta Sejong</b><span>by 메타인테리어</span></a>
+  <a class="brand" href="#top"><b class="d">메타세종</b><span>META SEJONG</span></a>
   <nav id="nav" aria-label="사이트 메뉴"><a href="#city">Sejong</a><a href="#square">Square</a><a href="#iot">About</a><a href="#floors">Store</a><a href="#diary">Event</a><a href="#special">Iconic</a><a href="#calendar">Culture</a><a href="#edit">Edit</a><a href="#services">메타인테리어</a><a href="#platform">인테리어 플랫폼</a><a href="#contact">상담 문의</a></nav>
   <button id="menuB" aria-label="메뉴 열기" aria-expanded="false">☰</button>
   <a class="btn l" href="#contact">인테리어 상담</a>
@@ -258,9 +258,9 @@ body.bsel .bin{opacity:0}
 <section class="ch" id="top" aria-label="세종 스마트시티 3D">
   <div id="cityHost"></div><div class="cfade"></div>
   <div class="cin">
-    <p class="ck">SEJONG · SMART PLANNED CITY</p>
+    <p class="ck">메타세종 · META SEJONG</p>
     <h1 class="d">세종,<br>설계된 도시<br><em>연결된 공간</em></h1>
-    <p class="cp">세종시청을 관제 허브로 삼아 이응다리와 금강, 중앙공원, 정부세종청사, 여섯 생활권을 하나의 IoT 망으로 묶었습니다. 메타인테리어는 이 도시의 방식으로 건물과 방을 설계합니다.</p>
+    <p class="cp">메타세종은 세종시청을 관제 허브로 삼아 이응다리와 금강, 중앙공원, 정부세종청사, 여섯 생활권을 하나의 IoT 망으로 묶은 스마트시티 플랫폼입니다. 도시에서 건물로, 건물에서 방으로 이어집니다.</p>
     <div class="cta"><button class="btn l" id="mvEnter">메타버스 입장</button><button class="btn l alt" id="cityTour">도시 둘러보기</button><button class="btn l alt" data-city="bridge">이응다리 보기</button></div>
     <div class="ex">건물·도로·하천·공원 배치는 실제 지도 데이터를 따릅니다 (© OpenStreetMap contributors). IoT 수치는 시뮬레이션이며 실제 운영 데이터가 아닙니다.</div>
   </div>
@@ -276,7 +276,7 @@ body.bsel .bin{opacity:0}
     <div class="zm"><button id="cityZoomIn" aria-label="확대">+</button><button id="cityZoomOut" aria-label="축소">−</button></div></div>
   <div class="cnote" id="cityNote"></div>
   <div id="cityPins"></div>
-  <div class="mvhud"><div class="mvtop"><b>SEJONG METAVERSE</b><span>방문객 70명 · 시뮬레이션</span><button id="mvExit">나가기 (Esc)</button></div>
+  <div class="mvhud"><div class="mvtop"><b>메타세종 METAVERSE</b><span>방문객 70명 · 시뮬레이션</span><button id="mvExit">나가기 (Esc)</button></div>
     <canvas id="mvMap" width="320" height="320" aria-label="미니맵"></canvas>
     <div class="mvhint">WASD·방향키 이동 · Shift 달리기 · 바닥 클릭으로 이동 · 드래그 시점 · 휠 확대 · 오른쪽 목록으로 순간 이동</div>
     <div class="mvprompt" id="mvPrompt" hidden><span></span><button class="btn l">들어가기 (E)</button></div>
@@ -284,7 +284,7 @@ body.bsel .bin{opacity:0}
   <button id="cityTouch" hidden aria-pressed="false">3D 조작하기</button>
 </section>
 <section class="cplan" id="city"><div class="wrap">
-  <div class="cph"><small>PLANNED CITY</small><h2>세종은 처음부터<br>설계된 도시입니다</h2><p>도시 한가운데를 녹지로 비우고, 여섯 가지 기능을 고리 모양으로 나눠 놓은 환상형 도시. 그 고리를 BRT가 돌고, 금강 위에는 같은 모양의 이응다리가 놓였습니다. 메타인테리어는 이 구조 위에 시청을 중심으로 한 IoT 연결을 얹어 보았습니다.</p></div>
+  <div class="cph"><small>PLANNED CITY</small><h2>세종은 처음부터<br>설계된 도시입니다</h2><p>도시 한가운데를 녹지로 비우고, 여섯 가지 기능을 고리 모양으로 나눠 놓은 환상형 도시. 그 고리를 BRT가 돌고, 금강 위에는 같은 모양의 이응다리가 놓였습니다. 메타세종은 이 구조 위에 시청을 중심으로 한 IoT 연결을 얹은 플랫폼입니다.</p></div>
   <div class="cpg"><div id="cityPlan"></div>
     <div class="cpr"><div class="cp3"><div><b>01</b><h3>가운데를 비운 고리</h3><p>중심부는 공원과 호수, 수목원. 어느 생활권에서나 녹지가 가깝습니다.</p></div><div><b>02</b><h3>여섯 생활권</h3><p>행정, 문화, 연구, 의료 같은 기능을 고리를 따라 나눠 배치했습니다.</p></div><div><b>03</b><h3>시청이 읽는 도시</h3><p>다리, 버스, 공원, 건물의 센서가 한 화면에 모이는 관제 허브 콘셉트.</p></div></div>
       <ul class="czl" id="cityZones"></ul></div></div>
@@ -738,7 +738,7 @@ footer p{margin:6px 0 0;font-size:14px}
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><div><b class="d">Meta Square</b><p>메타인테리어가 설계한 가상의 콘셉트 백화점 · 메타인테리어 · 세종특별자치시</p></div><p>© 2026 메타인테리어</p></div></footer>
+<footer><div class="wrap"><div><b class="d">메타세종</b><p>세종 스마트시티 플랫폼 · 메타 스퀘어는 가상의 콘셉트 백화점 · 만든 곳 메타인테리어 · 세종특별자치시</p></div><p>© 2026 메타인테리어</p></div></footer>
 
 <style>
 @media (max-width:820px){
