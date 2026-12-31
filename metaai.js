@@ -24,7 +24,7 @@ document.body.insertAdjacentHTML('beforeend', `<button id="maiFab" aria-label="�
 const log = $('#maiLog'), hist = [];
 const say = (t, who = 'b', note) => { const d = document.createElement('div'); d.className = 'mm ' + who; d.textContent = t; if (note) { const s = document.createElement('small'); s.textContent = note; d.appendChild(s); } log.appendChild(d); log.scrollTop = log.scrollHeight; if (who !== 'w') hist.push((who === 'u' ? '사용자: ' : '메타AI: ') + t); return d; };
 const chips = a => { $('#maiChips').innerHTML = ''; a.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => ask(t); $('#maiChips').appendChild(b); }); };
-const BASE = ['세종 구경시켜줘', '비 오는 밤 이응다리', '메타버스 입장', '가구 배치 해 보기', '뭘 할 수 있어?'];
+const BASE = ['세종 구경시켜줘', '세종 전체 보여줘', '조치원역 보여줘', '비 오는 밤 이응다리', '메타버스 입장', '뭘 할 수 있어?'];
 
 /* ---------- 화면 조작 ---------- */
 const toTop = () => { if (scrollY > innerHeight * .4) document.getElementById('top').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); };
@@ -33,6 +33,7 @@ const WXN = {clear: '맑음', cloud: '흐림', rain: '비', snow: '눈', fog: '�
 const SEC = {square: ['#square', '메타 스퀘어 빌딩'], platform: ['#platform', '인테리어 플랫폼'], plan: ['#city', '기획도시 세종'], services: ['#services', '메타인테리어 서비스'], contact: ['#contact', '상담 문의'], floors: ['#floors', '층별 콘셉트'], works: ['#works', '시공 예시']};
 const ACT = {
   goto(a) { const c = city(), l = c && c.LM.find(q => q.id === a.id); if (!l) return ''; toTop(); if (c.mv.on && a.id) c.select(a.id); else setTimeout(() => c.select(a.id), scrollY > innerHeight * .4 ? 500 : 0); return l.n + '(으)로 이동'; },
+  region() { const c = city(); if (!c || !c.region) return ''; toTop(); setTimeout(() => c.region(), scrollY > innerHeight * .4 ? 500 : 0); return '세종 전체 보기'; },
   overview() { const c = city(); if (!c) return ''; toTop(); if (c.mv.on) c.exit(); c.select(null); return '도시 전체 보기'; },
   weather(a) { return WXN[a.k] && (toTop(), click(`#cityWx [data-k=${a.k}]`)) ? '날씨 ' + WXN[a.k] : ''; },
   season(a) { return SEN[a.k] && click(`#citySeason [data-k=${a.k}]`) ? '계절 ' + SEN[a.k] : ''; },
@@ -56,7 +57,7 @@ function step() { const c = city(); if (!c) return; if (tourI >= STOPS.length) {
   const l = c.LM.find(q => q.id === STOPS[tourI]); c.select(l.id, true); let v = ''; try { v = `\n지금 ${l.iot[0][0]}: ${l.iot[0][1](c.st)}`; } catch (e) {} say(`${tourI + 1}/${STOPS.length} ${l.n}\n${l.t}${v}`, 'b', v ? 'IoT 수치는 시뮬레이션' : ''); tourI++; tourT = setTimeout(step, RM ? 5000 : 8500); }
 
 /* ---------- 말 알아듣기 (규칙) ---------- */
-const LMK = [['hall', /시청|관제/], ['bridge', /이응|보행교|금강 ?다리|(^|\s)다리/], ['lake', /호수/], ['park', /중앙 ?공원|공원/], ['arbor', /수목원|온실/], ['gov', /청사|정부/], ['lib', /도서관/], ['brt', /BRT|버스|환상 ?링/i], ['s51', /5-?1|스마트 ?시티|합강/], ['asm', /국회|의사당/], ['msq', /메타 ?스퀘어|백화점/]];
+const LMK = [['hall', /시청|관제/], ['bridge', /이응|보행교|금강 ?다리|(^|\s)다리/], ['lake', /호수/], ['park', /중앙 ?공원|공원/], ['arbor', /수목원|온실/], ['gov', /청사|정부/], ['lib', /도서관/], ['brt', /BRT|버스|환상 ?링/i], ['s51', /5-?1|스마트 ?시티|합강/], ['asm', /국회|의사당/], ['msq', /메타 ?스퀘어|백화점/], ['jochiwon', /조치원(?!.*대학)/], ['univ', /대학가|고려대|홍익대|캠퍼스/], ['gobok', /고복/], ['bear', /베어트리/], ['unju', /운주/], ['jeonui', /전의/], ['sojeong', /소정/], ['bugang', /부강/], ['myeong', /명학/], ['yp', /영평사/], ['geum', /금강 ?수목원|휴양림/], ['mirae', /미래 ?산업|미래산단/]];
 function parse(t) {
   const A = [], has = r => r.test(t);
   if (has(/멈춰|그만|정지|스톱/)) return {stop: true};
@@ -77,7 +78,7 @@ function parse(t) {
   else if (has(/가구|배치|우리 ?집|아파트/)) A.push({type: 'furnish'});
   if (has(/매장|쇼룸|베이커리|워크스루/)) A.push({type: 'showroom'});
   if (has(/상담|견적|문의|연락/)) A.push({type: 'consult', memo: t});
-  if (has(/전체 ?보기|처음으로|도시 ?전체|멀리서/)) A.push({type: 'overview'});
+  if (has(/세종 ?(시 ?)?전체|전역|읍 ?면|세종 ?전부|넓게/)) A.push({type: 'region'}); else if (has(/전체 ?보기|처음으로|도시 ?전체|도심|멀리서/)) A.push({type: 'overview'});
   if (has(/인테리어 ?플랫폼/) && !A.some(a => a.type === 'furnish')) A.push({type: 'section', k: 'platform'});
   if (has(/기획 ?도시|환상형|생활권/)) A.push({type: 'section', k: 'plan'});
   if (has(/층별|매장 ?구성/)) A.push({type: 'section', k: 'floors'});
@@ -95,7 +96,7 @@ function ctx() { const c = city(); if (!c) return ''; return '거점: ' + c.LM.m
 async function llm(t) {
   const p = `너는 "메타세종" 홈페이지의 안내 도우미 "메타AI"다. 메타세종은 메타인테리어가 만든 세종 스마트시티 3D 플랫폼이다(실제 지도 기반 3D 도시, IoT 신경망 시각화, 날씨·계절·시간 전환, 아바타로 걷는 메타버스 모드, 가상의 콘셉트 백화점 "메타 스퀘어", 매장 워크스루, 도면 AI, 가구 최적 배치 플랫폼, 상담 문의).
 규칙: 한국어 존댓말로 3문장 이내. 아래 자료에 없는 사실은 지어내지 말고 모른다고 말한다. IoT 수치와 시청 관제 허브는 시뮬레이션·콘셉트임을 필요할 때 밝힌다. 화면을 움직이면 도움이 될 때만 actions를 넣는다.
-actions 종류: {"type":"goto","id":거점id} {"type":"overview"} {"type":"tour"} {"type":"weather","k":"clear|cloud|rain|snow|fog|dust"} {"type":"season","k":"spring|summer|autumn|winter"} {"type":"time","k":"dawn|noon|dusk|night"} {"type":"layer","k":"hub|move|walk|env|energy|safe","on":true|false} {"type":"metaverse","on":true|false} {"type":"section","k":"square|platform|plan|services|contact|floors|works"} {"type":"cad"} {"type":"furnish"} {"type":"showroom"} {"type":"consult","memo":"요약"}
+actions 종류: {"type":"goto","id":거점id} {"type":"overview"} {"type":"region"}(세종 전체 보기) {"type":"tour"} {"type":"weather","k":"clear|cloud|rain|snow|fog|dust"} {"type":"season","k":"spring|summer|autumn|winter"} {"type":"time","k":"dawn|noon|dusk|night"} {"type":"layer","k":"hub|move|walk|env|energy|safe","on":true|false} {"type":"metaverse","on":true|false} {"type":"section","k":"square|platform|plan|services|contact|floors|works"} {"type":"cad"} {"type":"furnish"} {"type":"showroom"} {"type":"consult","memo":"요약"}
 자료:\n${ctx()}
 최근 대화:\n${hist.slice(-6).join('\n')}
 사용자: ${t}
@@ -120,5 +121,6 @@ $('#maiFab').onclick = open; $('#maiX').onclick = () => document.body.classList.
 $('#maiForm').onsubmit = e => { e.preventDefault(); ask($('#maiIn').value); };
 $('#mai').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') document.body.classList.remove('maiOpen'); });
 $('#mai').addEventListener('keyup', e => e.stopPropagation()); $('#mai').addEventListener('wheel', e => e.stopPropagation(), {passive: true});
+document.addEventListener('click', e => { const b = e.target.closest('[data-ai]'); if (!b) return; e.preventDefault(); open(); ask(b.dataset.ai); });
 window.metaAI = {ask, open};
 })();

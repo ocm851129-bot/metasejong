@@ -34,12 +34,12 @@ setSlide(0); schedule();
 
 /* ---------- issue diary ---------- */
 const DIARY = [
-  {k: 'TASTY SQUARE', t: '지하 1층 푸드홀에 문 연 베이커리 팝업', d: '천연 발효 빵과 커피를 파는 예시 매장 메종 르뱅. 대리석 카운터 앞까지 걸어 들어가 볼 수 있습니다.', img: 'sec/n3_base.webp', a: 'w3', b: '카운터로 가기'},
-  {k: 'MORNING ROUND', t: '아침 일곱 시, 문 열기 전의 거리', d: '가로등이 꺼지고 오븐이 먼저 켜지는 시간. 목재 프레임 파사드와 통유리 쇼윈도가 거리를 향해 열립니다.', img: 'sec/s_street.webp', a: 'w2', b: '입구로 가기'},
-  {k: 'WEEKLY POP-UP', t: '이번 주 팝업과 클래스', d: '연말 팝업, 키즈 IoT 클래스, 카운트다운 루프탑 라이트까지 이번 주 일정을 모았습니다.', img: 'sec/s_front.webp', a: 'cal', b: '캘린더 보기'},
-  {k: 'AFTER DARK', t: '조명이 꺼진 뒤의 쇼윈도', d: '실내 조명을 끄면 가로등과 진열장 빛만 남습니다. 조명 계획이 공간의 밤을 어떻게 바꾸는지 비교해 보세요.', img: 'sec/s_front_dark.webp', a: 'light', b: '조명 비교 보기'},
-  {k: 'SLOW TABLE', t: '아치창 아래, 한 시간의 여유', d: '두 사람 자리의 비스트로 테이블과 벽을 따라 놓인 벤치. 창밖 거리를 보며 머무는 자리입니다.', img: 'sec/s_window2.webp', a: 'w4', b: '창가석으로 가기'}];
-const dg = $('#diaryList'); dg.innerHTML = DIARY.map((x, i) => `<article class="dcard"><div class="ph"><img src="${x.img}" alt="" loading="lazy"><span>${i + 1} / ${DIARY.length}</span></div><small>${x.k}</small><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><button data-a="${x.a}">${x.b} →</button></article>`).join('');
+  {k: 'NIGHT VIEW', t: '불 켜진 이응다리와 금강', d: '해가 지면 다리 조명이 켜지고 보행자가 가장 많아집니다. 위층은 걷는 길, 아래층은 자전거 길입니다.', img: 'sec/c_bridge.webp', c: 'bridge', b: '이응다리로 가기'},
+  {k: 'CONTROL HUB', t: '세종시청으로 모이는 데이터', d: '건물 옥상 센서에서 엣지 게이트웨이를 거쳐 시청 관제 허브까지, 도시 전체의 신경망을 한 화면에서 봅니다.', img: 'sec/c_hall.webp', c: 'hall', b: '시청으로 가기'},
+  {k: 'RAINY NIGHT', t: '비 오는 밤의 도시', d: '비가 오면 보행자가 줄고 금강 수위가 오릅니다. 날씨에 따라 도시가 어떻게 반응하는지 바꿔 보세요.', img: 'sec/c_bridge_rain.webp', ai: '비 오는 밤에 이응다리 보여줘', b: '비 오는 밤 보기'},
+  {k: 'GREEN CORE', t: '도시 한가운데의 녹지', d: '중앙공원과 호수, 수목원이 도시의 중심을 채웁니다. 어느 생활권에서나 녹지가 가깝습니다.', img: 'sec/c_park.webp', c: 'park', b: '중앙공원으로 가기'},
+  {k: 'SMART DISTRICT', t: '5-1 스마트시티', d: '자율주행과 에너지, 도시 데이터를 처음부터 설계에 넣는 생활권을 빛나는 윤곽으로 표현했습니다.', img: 'sec/c_s51.webp', c: 's51', b: '5-1 생활권으로 가기'}];
+const dg = $('#diaryList'); dg.innerHTML = DIARY.map((x, i) => `<article class="dcard"><div class="ph"><img src="${x.img}" alt="" loading="lazy"><span>${i + 1} / ${DIARY.length}</span></div><small>${x.k}</small><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><button ${x.c ? `data-city="${x.c}"` : x.ai ? `data-ai="${esc(x.ai)}"` : `data-a="${x.a}"`}>${x.b} →</button></article>`).join('');
 const dStep = d => { const w = dg.firstElementChild.getBoundingClientRect().width + 20; dg.scrollBy({left: d * w, behavior: RM ? 'auto' : 'smooth'}); };
 $('#dPrev').onclick = () => dStep(-1); $('#dNext').onclick = () => dStep(1);
 dg.addEventListener('scroll', () => { const w = dg.firstElementChild.getBoundingClientRect().width + 20; $('#dCount').textContent = `${Math.min(DIARY.length, Math.round(dg.scrollLeft / w) + 1)} / ${DIARY.length}`; }, {passive: true});
@@ -47,14 +47,14 @@ dg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') dStep(1); if (
 
 /* ---------- pop-up calendar ---------- */
 const EV = [
-  {s: '2026-12-19', e: '2026-12-31', t: '윈터 라이트 미디어 파사드 쇼', p: '외관 · 매일 18:00–22:00', c: '#c9a96e'},
-  {s: '2026-12-22', e: '2027-01-04', t: '메종 르뱅 크리스마스 팝업', p: 'B1 푸드홀', c: '#e9a15a'},
-  {s: '2026-12-26', e: '2027-01-08', t: '스마트홈 겨울 체험전', p: '7F 리빙·스마트홈 쇼룸', c: '#b4a3e3'},
-  {s: '2026-12-27', e: '2026-12-28', t: '키즈 메이커 클래스: IoT 무드등 만들기', p: '6F 컬처홀 · 예약제', c: '#f2cf6b'},
-  {s: '2026-12-31', e: '2026-12-31', t: '카운트다운 루프탑 라이트', p: 'RF 루프탑 가든 · 23:00', c: '#7fb069'},
-  {s: '2027-01-02', e: '2027-01-15', t: '뉴이어 리빙 마켓', p: '7F', c: '#b4a3e3'},
-  {s: '2027-01-09', e: '2027-01-18', t: '아웃도어 윈터 기어 위크', p: '5F 스포츠·아웃도어', c: '#8cc79b'},
-  {s: '2027-01-16', e: '2027-01-25', t: '워치 살롱 전시', p: '2F 럭셔리 부티크', c: '#c9a96e'}];
+  {s: '2026-12-19', e: '2026-12-31', t: '이응다리 윈터 라이트', p: '예시 · 이응다리 · 매일 18:00–22:00', c: '#19BDE8'},
+  {s: '2026-12-22', e: '2027-01-04', t: '호수공원 겨울 빛 산책', p: '예시 · 세종호수공원', c: '#4D94FF'},
+  {s: '2026-12-26', e: '2027-01-08', t: '스마트시티 체험 주간', p: '예시 · 메타세종 메타버스 모드', c: '#8DEBFF'},
+  {s: '2026-12-27', e: '2026-12-28', t: '키즈 메이커 클래스: IoT 무드등 만들기', p: '예시 · 메타 스퀘어 6F · 예약제', c: '#7fe0c2'},
+  {s: '2026-12-31', e: '2026-12-31', t: '새해 카운트다운', p: '예시 · 이응다리 남측 광장 · 23:00', c: '#FFB454'},
+  {s: '2027-01-02', e: '2027-01-15', t: '수목원 온실 야간 개장', p: '예시 · 국립세종수목원', c: '#8BE05A'},
+  {s: '2027-01-09', e: '2027-01-18', t: 'BRT로 도시 한 바퀴 스탬프 투어', p: '예시 · BRT 환상 링', c: '#FF9A3C'},
+  {s: '2027-01-16', e: '2027-01-25', t: '기획도시 세종 이야기 전시', p: '예시 · 메타 스퀘어 6F 컬처홀', c: '#4D94FF'}];
 const pad = n => String(n).padStart(2, '0'), ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const today = new Date(); let cy = today.getFullYear(), cm = today.getMonth(), csel = ymd(today);
 const on = day => EV.filter(e => e.s <= day && day <= e.e);
@@ -71,8 +71,8 @@ $('#cPrev').onclick = () => { cm--; if (cm < 0) { cm = 11; cy--; } cal(); }; $('
 cal();
 
 /* ---------- moments ---------- */
-const MOM = [['sec/s_street.webp', '아침의 거리'], ['sec/s_front.webp', '메종 르뱅 파사드'], ['sec/s_door.webp', '문을 열고 들어서면'], ['sec/n3_base.webp', '대리석 카운터'], ['sec/s_counter2.webp', '블라썸과 진열장'], ['sec/s_window2.webp', '아치창 비스트로 테이블'],
-  ['sec/n4_base.webp', '창가석과 벤치'], ['sec/s_dough.webp', '작업실 오크 테이블'], ['sec/n6_base.webp', '벽돌 오븐'], ['sec/s_front_dark.webp', '조명을 끈 쇼윈도'], ['sec/s_window_dark.webp', '해 진 뒤의 창가'], ['sec/s_oven_dark.webp', '불 켜진 오븐']];
+const MOM = [['sec/c_bridge.webp', '노을의 이응다리'], ['sec/c_hall.webp', '시청 관제 허브'], ['sec/c_net.webp', 'IoT 신경망'], ['sec/c_bridge_rain.webp', '비 오는 밤'], ['sec/c_snow.webp', '눈 내린 세종'], ['sec/c_lake.webp', '새벽의 호수공원'],
+  ['sec/c_park.webp', '중앙공원'], ['sec/c_arbor.webp', '수목원 가는 길'], ['sec/c_msq.webp', '메타 스퀘어 주변'], ['sec/c_s51.webp', '5-1 스마트시티'], ['sec/c_lib.webp', '금강과 이응다리'], ['sec/c_gov.webp', '호수 건너 정부청사 방면']];
 $('#momGrid').innerHTML = MOM.map(([s, c]) => `<figure><img src="${s}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
 /* ---------- actions ---------- */
