@@ -484,8 +484,8 @@ main{position:relative;z-index:6;background:var(--paper);box-shadow:0 -30px 60px
 @media (max-width:900px){.calw,.slist,.elist{grid-template-columns:minmax(0,1fr)}.dlist{grid-auto-columns:78%}.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.scard{aspect-ratio:4/3}}
 </style>
 <section class="sec ed" id="diary"><div class="wrap">
-  <div class="eh"><div><h2>City Diary</h2><p>지금 메타세종에서 볼 수 있는 장면</p></div><div class="ctl"><button id="dPrev" aria-label="이전">←</button><span id="dCount">1 / 5</span><button id="dNext" aria-label="다음">→</button></div></div>
-  <div class="dlist" id="diaryList" tabindex="0" aria-label="시티 다이어리"></div>
+  <div class="eh"><div><h2>City Diary</h2><p>실제 사진으로 보는 세종</p></div><div class="ctl"><button id="dPrev" aria-label="이전">←</button><span id="dCount">1 / 5</span><button id="dNext" aria-label="다음">→</button></div></div>
+  <div class="dlist" id="diaryList" tabindex="0" aria-label="시티 다이어리"></div><p class="dnote">사진은 위키미디어 공용(Wikimedia Commons)에 공개된 자료를 각 라이선스(CC BY-SA)에 따라 크기를 줄여 실었습니다. 각 카드의 출처를 누르면 원본과 라이선스를 볼 수 있습니다.</p>
 </div></section>
 <section class="sec ed" id="calendar" style="padding-top:30px"><div class="wrap">
   <div class="eh"><div><h2>City Calendar</h2><p>도시 행사 예시 일정</p></div><div class="ctl"><button id="cPrev" aria-label="이전 달">←</button><span id="cMonth"></span><button id="cNext" aria-label="다음 달">→</button></div></div>
@@ -1059,6 +1059,8 @@ main .cgrid>b.sun,main .cgrid button.sun span{color:#FF9A8A}main .cgrid button.t
 main .iot,main .dark,main .band,main .byband,main .band h2{color:#EAF3FF}main .iot h2,main .dark h2{color:#fff}
 .hd.solid{background:rgba(6,18,38,.86);color:#EAF3FF;box-shadow:0 1px 0 rgba(127,200,255,.2)}.hd.solid a,.hd.solid .brand,.hd.solid .brand b,.hd.solid .brand span{color:#EAF3FF}.hd.solid .brand b{-webkit-text-fill-color:#fff}
 footer{background:#040C1C;color:rgba(234,243,255,.75)}footer b{color:#fff}
+main .dcred{font-size:11.5px;color:rgba(234,243,255,.5);text-decoration:underline;text-underline-offset:2px}main .dcred:hover{color:#8DEBFF}.dnote{margin:14px 0 0;font-size:12.5px;color:rgba(234,243,255,.5)}
+#diaryList{scrollbar-width:thin;scrollbar-color:rgba(127,200,255,.5) transparent}#diaryList::-webkit-scrollbar{height:6px}#diaryList::-webkit-scrollbar-thumb{background:rgba(127,200,255,.45);border-radius:9px}#diaryList::-webkit-scrollbar-track{background:transparent}
 /* 세종 스마트시티 메인 */
 .ctabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:rgba(6,16,38,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(127,200,255,.22)}
 .ctabs button{height:calc(30*var(--u));border-radius:99px;font:800 calc(13*var(--u))/1 "Pretendard Variable",sans-serif;color:rgba(255,255,255,.8);transition:background .3s}.ctabs button[aria-pressed=true]{background:linear-gradient(100deg,#0C419A,#00A0C6);color:#fff}

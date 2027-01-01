@@ -33,13 +33,14 @@ const kws = [...document.querySelectorAll('#kw li')]; let kk = 0; if (!RM) setIn
 setSlide(0); schedule();
 
 /* ---------- issue diary ---------- */
+const CM = 'https://commons.wikimedia.org/wiki/File:';
 const DIARY = [
-  {k: 'NIGHT VIEW', t: '불 켜진 이응다리와 금강', d: '해가 지면 다리 조명이 켜지고 보행자가 가장 많아집니다. 위층은 걷는 길, 아래층은 자전거 길입니다.', img: 'sec/c_bridge.webp', c: 'bridge', b: '이응다리로 가기'},
-  {k: 'CONTROL HUB', t: '세종시청으로 모이는 데이터', d: '건물 옥상 센서에서 엣지 게이트웨이를 거쳐 시청 관제 허브까지, 도시 전체의 신경망을 한 화면에서 봅니다.', img: 'sec/c_hall.webp', c: 'hall', b: '시청으로 가기'},
-  {k: 'RAINY NIGHT', t: '비 오는 밤의 도시', d: '비가 오면 보행자가 줄고 금강 수위가 오릅니다. 날씨에 따라 도시가 어떻게 반응하는지 바꿔 보세요.', img: 'sec/c_bridge_rain.webp', ai: '비 오는 밤에 이응다리 보여줘', b: '비 오는 밤 보기'},
-  {k: 'GREEN CORE', t: '도시 한가운데의 녹지', d: '중앙공원과 호수, 수목원이 도시의 중심을 채웁니다. 어느 생활권에서나 녹지가 가깝습니다.', img: 'sec/c_park.webp', c: 'park', b: '중앙공원으로 가기'},
-  {k: 'SMART DISTRICT', t: '5-1 스마트시티', d: '자율주행과 에너지, 도시 데이터를 처음부터 설계에 넣는 생활권을 빛나는 윤곽으로 표현했습니다.', img: 'sec/c_s51.webp', c: 's51', b: '5-1 생활권으로 가기'}];
-const dg = $('#diaryList'); dg.innerHTML = DIARY.map((x, i) => `<article class="dcard"><div class="ph"><img src="${x.img}" alt="" loading="lazy"><span>${i + 1} / ${DIARY.length}</span></div><small>${x.k}</small><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><button ${x.c ? `data-city="${x.c}"` : x.ai ? `data-ai="${esc(x.ai)}"` : `data-a="${x.a}"`}>${x.b} →</button></article>`).join('');
+  {k: 'CITY HALL', t: '세종시청, 도시의 관제 허브', d: '보람동 금강 남쪽에 자리한 세종특별자치시청. 메타세종에서는 도시 전체의 센서 데이터가 이곳으로 모입니다. (2015년 촬영)', img: 'sec/r_hall.webp', c: 'hall', b: '시청으로 가기', by: 'Minseong Kim', lic: 'CC BY-SA 4.0', src: CM + 'Sejong_City_Hall_Iso.jpg'},
+  {k: 'NIGHT VIEW', t: '한누리대로의 밤', d: '도로 가운데로 BRT 전용차로가 지나는 세종의 간선도로. 밤에도 버스와 차량 흐름이 이어집니다. (2019년 촬영)', img: 'sec/r_hannuri.webp', c: 'brt', b: 'BRT 노선 보기', by: 'Minseong Kim', lic: 'CC BY-SA 4.0', src: CM + 'Hannuridaero_at_night.jpg'},
+  {k: 'GOVERNMENT', t: '길게 이어진 정부세종청사', d: '건물들이 하나로 이어지고 그 위로 옥상정원이 놓인 정부세종청사. 1생활권 중앙행정의 중심입니다. (2015년 촬영)', img: 'sec/r_gov.webp', c: 'gov', b: '정부청사로 가기', by: 'Minseong Kim', lic: 'CC BY-SA 4.0', src: CM + 'Government_Complex_Sejong_(N).jpg'},
+  {k: 'LAKE PARK', t: '세종호수공원의 오후', d: '도시 한가운데 녹지를 이루는 호수공원. 수변 광장과 분수, 산책로가 호수를 따라 이어집니다. (2019년 촬영)', img: 'sec/r_lake.webp', c: 'lake', b: '호수공원으로 가기', by: '*Youngjin', lic: 'CC BY-SA 3.0', src: CM + 'Sejong_lake_park_190609_05.jpg'},
+  {k: 'ARBORETUM', t: '국립세종수목원의 한국 정원', d: '중앙녹지에 자리한 도심 수목원. 전통 정원과 온실이 함께 있습니다. (2020년 촬영)', img: 'sec/r_arbor.webp', c: 'arbor', b: '수목원으로 가기', by: '파란색 하늘', lic: 'CC BY-SA 3.0', src: CM + encodeURIComponent('국립세종수목원3.jpg')}];
+const dg = $('#diaryList'); dg.innerHTML = DIARY.map((x, i) => `<article class="dcard"><div class="ph"><img src="${x.img}" alt="" loading="lazy"><span>${i + 1} / ${DIARY.length}</span></div><small>${x.k}</small><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${x.by ? `<a class="dcred" href="${x.src}" target="_blank" rel="noopener">사진: ${esc(x.by)} · ${x.lic} · Wikimedia Commons</a>` : ''}<button ${x.c ? `data-city="${x.c}"` : x.ai ? `data-ai="${esc(x.ai)}"` : `data-a="${x.a}"`}>${x.b} →</button></article>`).join('');
 const dStep = d => { const w = dg.firstElementChild.getBoundingClientRect().width + 20; dg.scrollBy({left: d * w, behavior: RM ? 'auto' : 'smooth'}); };
 $('#dPrev').onclick = () => dStep(-1); $('#dNext').onclick = () => dStep(1);
 dg.addEventListener('scroll', () => { const w = dg.firstElementChild.getBoundingClientRect().width + 20; $('#dCount').textContent = `${Math.min(DIARY.length, Math.round(dg.scrollLeft / w) + 1)} / ${DIARY.length}`; }, {passive: true});
