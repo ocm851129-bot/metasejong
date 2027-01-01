@@ -30,7 +30,7 @@ const BASE = ['세종 구경시켜줘', '세종 전체 보여줘', '조치원역
 const toTop = () => { if (scrollY > innerHeight * .4) document.getElementById('top').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); };
 const click = sel => { const e = $(sel); if (e) e.click(); return !!e; };
 const WXN = {clear: '맑음', cloud: '흐림', rain: '비', snow: '눈', fog: '안개', dust: '미세먼지'}, SEN = {spring: '봄', summer: '여름', autumn: '가을', winter: '겨울'}, PRN = {dawn: '새벽', noon: '낮', dusk: '노을', night: '밤'}, LYN = {hub: 'IoT 신경망', move: '교통', walk: '보행', env: '환경', energy: '에너지', safe: '안전'};
-const SEC = {inquiry: ['#inquiry', '고객문의'], location: ['#location', '찾아오시는 길'], square: ['#square', '메타 스퀘어 빌딩'], plan: ['#city', '기획도시 세종'], floors: ['#floors', '층별 콘셉트']};
+const SEC = {map: ['#map', '세종 실지도'], inquiry: ['#inquiry', '고객문의'], location: ['#location', '찾아오시는 길'], square: ['#square', '메타 스퀘어 빌딩'], plan: ['#city', '기획도시 세종'], floors: ['#floors', '층별 콘셉트']};
 const ACT = {
   goto(a) { const c = city(), l = c && c.LM.find(q => q.id === a.id); if (!l) return ''; toTop(); if (c.mv.on && a.id) c.select(a.id); else setTimeout(() => c.select(a.id), scrollY > innerHeight * .4 ? 500 : 0); return l.n + '(으)로 이동'; },
   region() { const c = city(); if (!c || !c.region) return ''; toTop(); setTimeout(() => c.region(), scrollY > innerHeight * .4 ? 500 : 0); return '세종 전체 보기'; },
@@ -73,6 +73,7 @@ function parse(t) {
   const off = has(/꺼|끄|숨겨|없애/); [['hub', /신경망|IoT ?망|관제 ?연결|네트워크/i], ['move', /교통/], ['walk', /보행 ?(레이어|흐름)|사람 ?흐름/], ['env', /환경|대기질 ?센서/], ['energy', /에너지|전력/], ['safe', /안전|CCTV/i]].forEach(q => { if (q[1].test(t) && has(/켜|꺼|끄|보여|숨겨|레이어|없애/)) A.push({type: 'layer', k: q[0], on: !off}); });
   if (has(/메타버스|아바타|걸어 ?(다니|보|서)|직접 ?걷/)) A.push({type: 'metaverse', on: !has(/나가|종료|끝/)});
   if (has(/매장|쇼룸|베이커리|워크스루/)) A.push({type: 'showroom'});
+  if (has(/실 ?지도|지도 ?(보|열|에서)|위성 ?사진|브이월드/) && document.querySelector('#map') && !document.querySelector('#map').hidden) A.push({type: 'section', k: 'map'});
   if (has(/오시는|찾아오|찾아가|주소|위치가|어디에 ?있|약도/)) A.push({type: 'section', k: 'location'});
   else if (has(/고객 ?문의|문의 ?양식|문의 ?남기|연락처|전화 ?번호|이메일/)) A.push({type: 'section', k: 'inquiry'});
   else if (has(/상담|견적|문의|연락/)) A.push({type: 'consult'});
@@ -93,7 +94,7 @@ function ctx() { const c = city(); if (!c) return ''; return '거점: ' + c.LM.m
 async function llm(t) {
   const p = `너는 "메타세종" 홈페이지의 안내 도우미 "메타AI"다. 메타세종은 세종 스마트시티 3D 플랫폼이다(실제 지도 기반 3D 도시, IoT 신경망 시각화, 날씨·계절·시간 전환, 아바타로 걷는 메타버스 모드, 가상의 콘셉트 백화점 "메타 스퀘어", 매장 워크스루).
 규칙: 한국어 존댓말로 3문장 이내. 아래 자료에 없는 사실은 지어내지 말고 모른다고 말한다. IoT 수치와 시청 관제 허브는 시뮬레이션·콘셉트임을 필요할 때 밝힌다. 화면을 움직이면 도움이 될 때만 actions를 넣는다.
-actions 종류: {"type":"goto","id":거점id} {"type":"overview"} {"type":"region"}(세종 전체 보기) {"type":"tour"} {"type":"weather","k":"clear|cloud|rain|snow|fog|dust"} {"type":"season","k":"spring|summer|autumn|winter"} {"type":"time","k":"dawn|noon|dusk|night"} {"type":"layer","k":"hub|move|walk|env|energy|safe","on":true|false} {"type":"metaverse","on":true|false} {"type":"section","k":"square|plan|floors|inquiry|location"} {"type":"showroom"}
+actions 종류: {"type":"goto","id":거점id} {"type":"overview"} {"type":"region"}(세종 전체 보기) {"type":"tour"} {"type":"weather","k":"clear|cloud|rain|snow|fog|dust"} {"type":"season","k":"spring|summer|autumn|winter"} {"type":"time","k":"dawn|noon|dusk|night"} {"type":"layer","k":"hub|move|walk|env|energy|safe","on":true|false} {"type":"metaverse","on":true|false} {"type":"section","k":"square|plan|floors|map|inquiry|location"} {"type":"showroom"}
 자료:\n${ctx()}
 최근 대화:\n${hist.slice(-6).join('\n')}
 사용자: ${t}
