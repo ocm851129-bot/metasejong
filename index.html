@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>메타세종 · 세종 스마트시티 플랫폼</title>
-<meta name="claude:search" content="메타인테리어가 설계한 가상의 IoT 스마트 백화점 메타 스퀘어의 홈페이지. 첫 화면은 3D 건물과 실사풍 매장 영상이 번갈아 나오는 두 장짜리 슬라이드이고, 아래로 이슈 다이어리 캐러셀, 팝업 캘린더, IoT 기술 구성, 층별 인테리어 콘셉트, 스페셜 플레이스, 에디트 스토리, 모먼츠 갤러리가 흰 바탕 에디토리얼 스타일로 이어집니다. 그 아래 메타인테리어의 서비스, 손그림과 사진을 CAD 도면과 3D 렌더로 바꾸는 도면 AI, 예시 베이커리 워크스루, 상담 신청이 있습니다.">
+<meta name="claude:search" content="세종특별자치시를 실제 지도 데이터 기반 3D 도시로 보여 주는 메타세종 홈페이지. 세종시청 중심의 3D 도시와 IoT 신경망, 날씨·계절·시간 전환, 아바타로 걷는 메타버스, 가상의 콘셉트 백화점 메타 스퀘어, 실제 사진으로 보는 세종 명소, 화면을 말로 조작하는 메타AI 챗봇 문의가 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@300..900&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -98,9 +98,9 @@ body.tour .hd{transform:translateY(-110%)}
 </style>
 <header class="hd" id="hd">
   <a class="brand" href="#top"><b class="d">메타세종</b><span>META SEJONG</span></a>
-  <nav id="nav" aria-label="사이트 메뉴"><a href="#city">Sejong</a><a href="#square">Square</a><a href="#iot">About</a><a href="#floors">Store</a><a href="#diary">Event</a><a href="#special">Iconic</a><a href="#calendar">Culture</a><a href="#edit">Edit</a><a href="#services">메타인테리어</a><a href="#platform">인테리어 플랫폼</a><a href="#contact">상담 문의</a></nav>
+  <nav id="nav" aria-label="사이트 메뉴"><a href="#city">Sejong</a><a href="#square">Square</a><a href="#iot">About</a><a href="#floors">Store</a><a href="#diary">Event</a><a href="#special">Iconic</a><a href="#calendar">Culture</a><a href="#edit">Edit</a><a href="#chat" data-chat>챗봇 문의</a></nav>
   <button id="menuB" aria-label="메뉴 열기" aria-expanded="false">☰</button>
-  <a class="btn l" href="#contact">인테리어 상담</a>
+  <a class="btn l" href="#chat" data-chat>챗봇 문의</a>
 </header>
 
 <style>
@@ -290,7 +290,7 @@ body.bsel .bin{opacity:0}
       <ul class="czl" id="cityZones"></ul></div></div>
   <div class="cch"><h3>거점마다 다른 IoT</h3><p>카드를 누르면 위 3D 도시에서 그 자리로 이동합니다.</p></div>
   <div class="ccs" id="cityCards"></div>
-  <p class="cnt">도시 구조와 시설 설명은 공개된 계획 내용을 바탕으로 했고, IoT 기능과 수치는 메타인테리어의 콘셉트 설정입니다.</p>
+  <p class="cnt">도시 구조와 시설 설명은 공개된 계획 내용을 바탕으로 했고, IoT 기능과 수치는 메타세종의 콘셉트 설정입니다.</p>
 </div></section>
 <section class="hero bh" id="square" aria-label="메타 스퀘어 스마트 백화점 콘셉트">
   <div id="bldHost"></div><div class="bfade"></div>
@@ -299,7 +299,7 @@ body.bsel .bin{opacity:0}
     <ul class="kw" id="kw" aria-hidden="true"><li>Iconic</li><li>Smart Space</li><li>Human Technology</li><li>Revolution</li><li>Future</li><li>Sejong</li></ul>
     <p class="tagl">LIGHT OF THE FUTURE<span>미래를 밝히는 빛</span></p>
     <div class="cta"><a class="btn l" href="#iot">더 알아보기</a><button class="btn l alt" id="bldTour">층별 둘러보기</button></div>
-    <div class="ex">메타인테리어가 설계한 가상의 콘셉트 백화점입니다. 화면의 수치는 시뮬레이션입니다.</div>
+    <div class="ex">메타세종의 가상 콘셉트 백화점입니다. 화면의 수치는 시뮬레이션입니다.</div>
   </div>
   <div class="hs2" id="hs2"><video id="hvA" muted playsinline preload="auto" poster="sec/s_door.webp"></video><video id="hvB" muted playsinline preload="auto"></video><div class="hs2s"></div>
     <div class="hs2t"><small>B1 FOOD HALL · POP-UP</small><h2 class="d">Taste of<br>the Square</h2><p>지하 1층 푸드홀의 베이커리 팝업, 메종 르뱅. 문을 열고 카운터와 창가석, 작업실을 지나 오븐 앞까지 걸어 들어갑니다.</p><button class="btn l" id="hs2Walk">매장 걸어 보기</button><div class="ex">메종 르뱅은 예시 매장이며, 영상은 AI로 만든 콘셉트 영상입니다.</div></div></div>
@@ -371,7 +371,7 @@ body.walk .mini{opacity:1!important;pointer-events:auto!important;cursor:pointer
 .mini svg{position:absolute;inset:0;width:100%;height:100%}
 </style>
 <div id="ui">
-  <button class="logo t" id="logo" aria-label="3D 뷰로"><b class="d">Meta Interior</b><span>메타인테리어 · 예시 공간</span></button>
+  <button class="logo t" id="logo" aria-label="3D 뷰로"><b class="d">Meta Square</b><span>메타 스퀘어 · 예시 공간</span></button>
   <nav class="tabs l t" id="tabs" aria-label="보기">
     <button data-v="1" aria-pressed="true">3D 뷰</button><button data-v="w" aria-pressed="false">워크스루</button><button data-v="0" aria-pressed="false">평면도</button>
   </nav>
@@ -736,8 +736,9 @@ footer p{margin:6px 0 0;font-size:14px}
     </form>
   </div>
 </div></section>
+<section class="sec chatcta" id="chat"><div class="wrap"><h2>챗봇 문의</h2><p>궁금한 점은 메타AI 챗봇에게 물어보세요. 세종의 거점 안내부터 화면 조작까지 대화로 도와드립니다.</p><button class="btn l" type="button" data-chat>챗봇에게 물어보기</button></div></section>
 </main>
-<footer><div class="wrap"><div><b class="d">메타세종</b><p>세종 스마트시티 플랫폼 · 메타 스퀘어는 가상의 콘셉트 백화점 · 만든 곳 메타인테리어 · 세종특별자치시</p></div><p>© 2026 메타인테리어</p></div></footer>
+<footer><div class="wrap"><div><b class="d">메타세종</b><p>세종 스마트시티 플랫폼 · 메타 스퀘어는 가상의 콘셉트 백화점 · 세종특별자치시</p></div><p>© 메타세종</p></div></footer>
 
 <style>
 @media (max-width:820px){
@@ -1062,6 +1063,7 @@ footer{background:#040C1C;color:rgba(234,243,255,.75)}footer b{color:#fff}
 main .dcred{font-size:11.5px;color:rgba(234,243,255,.5);text-decoration:underline;text-underline-offset:2px}main .dcred:hover{color:#8DEBFF}.dnote{margin:14px 0 0;font-size:12.5px;color:rgba(234,243,255,.5)}
 #diaryList{scrollbar-width:thin;scrollbar-color:rgba(127,200,255,.5) transparent}#diaryList::-webkit-scrollbar{height:6px}#diaryList::-webkit-scrollbar-thumb{background:rgba(127,200,255,.45);border-radius:9px}#diaryList::-webkit-scrollbar-track{background:transparent}
 main .scard .dcred{display:block;margin:2px 0 10px;color:rgba(255,255,255,.7)}main .ecard .dcred,main .svc .dcred{display:block;margin:8px 0 10px}#momGrid a{display:block;height:100%}#momGrid figcaption{pointer-events:none}
+.byband,#services,#platform,#ai,#lighting,#band,#works,#process,#contact{display:none!important}.chatcta{text-align:center;padding:90px 0 100px}.chatcta h2{margin:0 0 14px}.chatcta p{max-width:560px;margin:0 auto 26px;color:rgba(234,243,255,.72);line-height:1.7}
 /* 세종 스마트시티 메인 */
 .ctabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:rgba(6,16,38,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(127,200,255,.22)}
 .ctabs button{height:calc(30*var(--u));border-radius:99px;font:800 calc(13*var(--u))/1 "Pretendard Variable",sans-serif;color:rgba(255,255,255,.8);transition:background .3s}.ctabs button[aria-pressed=true]{background:linear-gradient(100deg,#0C419A,#00A0C6);color:#fff}

@@ -63,7 +63,7 @@ const LM = [
    f: ['계획 시설 · 건물 형태는 임의 표현'],
    iot: [['상태', () => '계획 단계'], ['부지 환경 센서', s => 'PM2.5 ' + s.pm + ' ㎍/㎥']]},
   {id: 'msq', n: '메타 스퀘어', tag: '가상의 콘셉트 백화점', c: '#6FD8FF', p: P_MSQ, y: 8, v: [-26, 26, 44], link: '#square',
-   t: '메타인테리어가 이 도시에 짓는다고 가정한 콘셉트 백화점. 도시에서 건물로, 건물에서 층으로 내려가 볼 수 있습니다.',
+   t: '이 도시에 짓는다고 가정한 콘셉트 백화점. 도시에서 건물로, 건물에서 층으로 내려가 볼 수 있습니다.',
    f: ['실제 건물이 아닌 가상 설정'],
    iot: [['방문객', s => Math.round(300 + 6200 * s.act).toLocaleString() + '명'], ['미디어 파사드', s => s.n > .3 ? '점등' : '대기']]}];
 const LAYERS = [
@@ -339,7 +339,7 @@ function buildMeta(dot, r) {
   const pm = new THREE.MeshBasicMaterial({color: '#7FE8FF', transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false}), pd = new THREE.MeshBasicMaterial({color: '#19C3E6', transparent: true, opacity: .22, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false});
   const addPortal = (l, x, z, act, label) => { const gq = new THREE.Group(); gq.position.set(x, 0, z); mesh(new THREE.TorusGeometry(1.1, .07, 8, 40), pm, 0, 1.25, 0, gq); mesh(new THREE.CircleGeometry(1.05, 32), pd, 0, 1.25, 0, gq); flat(mesh(new THREE.RingGeometry(1.2, 1.5, 32), pd, 0, .05, 0, gq)); q.add(gq); portals.push({l, x, z, g: gq, act, label}); };
   LM.forEach(l => { if (l.id === 'brt') return; addPortal(l, l.p[0] + (l.id === 'bridge' ? 0 : 5), l.p[1] + (l.id === 'bridge' ? BR + 4 : 5), null, l.n); const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: holoTex(l), transparent: true, depthWrite: false, fog: false})); sp.scale.set(7.5, 3, 1); sp.position.set(l.p[0] + (l.id === 'bridge' ? 0 : 5), 5.2, l.p[1] + (l.id === 'bridge' ? BR + 4 : 5)); q.add(sp); holos.push(sp); });
-  const show = {id: 'show', n: '메타인테리어 쇼룸', c: '#7FE8FF', iot: [['입장', () => '매장 워크스루']]}; addPortal(show, 9, BR + 9, 'tour', '메타인테리어 쇼룸'); { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: holoTex(show), transparent: true, depthWrite: false, fog: false})); sp.scale.set(7.5, 3, 1); sp.position.set(9, 5.2, BR + 9); q.add(sp); holos.push(sp); }
+  const show = {id: 'show', n: '메타 스퀘어 쇼룸', c: '#7FE8FF', iot: [['입장', () => '매장 워크스루']]}; addPortal(show, 9, BR + 9, 'tour', '메타 스퀘어 쇼룸'); { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: holoTex(show), transparent: true, depthWrite: false, fog: false})); sp.scale.set(7.5, 3, 1); sp.position.set(9, 5.2, BR + 9); q.add(sp); holos.push(sp); }
   q.visible = false;
 }
 function mvEnter() { if (mv.on) return; mv.on = true; stopTour(); sel = null; $('#cityCard').innerHTML = ''; document.body.classList.remove('csel'); document.body.classList.add('cmv'); G.meta.visible = true; ctl.autoRotate = false; ctl.enablePan = false; ctl.minDistance = 2.5; ctl.maxDistance = 70; ctl.maxPolarAngle = 1.5; cam.near = .25; cam.updateProjectionMatrix(); userMoved = true;
