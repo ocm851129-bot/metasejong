@@ -485,7 +485,7 @@ function sim() {
 
 /* ---------- 카메라, 선택 ---------- */
 const narrow = () => host.clientWidth / host.clientHeight < .8;
-function home() { const nr = narrow(); return {p: nr ? [-4, 150, 250] : [-18, 74, 176], t: nr ? [0, 0, 0] : [10, 0, -6]}; }
+function home() { const nr = narrow(), k = nr ? 1.65 : 1, hx = HALL[0], hz = HALL[1]; return {p: [hx + 40 * k, 60 * k, hz + 116 * k], t: [hx - (nr ? 0 : 9), 3, hz - (nr ? 14 : 2)]}; }
 function flyTo(p, t, d = 1.5) { zGoal = null; fly = {h: mv.on ? 0 : Math.min(36, cam.position.distanceTo(new THREE.Vector3(...p)) * .1), p0: cam.position.clone(), t0: ctl.target.clone(), p1: new THREE.Vector3(...p), t1: new THREE.Vector3(...t), k: 0, d: RM ? .01 : d}; ctl.autoRotate = false; }
 function select(id, keepTour) {
   if (!keepTour) stopTour(); sel = id; const l = LM.find(q => q.id === id), card = $('#cityCard'); document.body.classList.toggle('csel', !!l);
