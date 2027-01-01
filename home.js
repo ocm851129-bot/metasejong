@@ -72,9 +72,9 @@ $('#cPrev').onclick = () => { cm--; if (cm < 0) { cm = 11; cy--; } cal(); }; $('
 cal();
 
 /* ---------- moments ---------- */
-const MOM = [['sec/c_bridge.webp', '노을의 이응다리'], ['sec/c_hall.webp', '시청 관제 허브'], ['sec/c_net.webp', 'IoT 신경망'], ['sec/c_bridge_rain.webp', '비 오는 밤'], ['sec/c_snow.webp', '눈 내린 세종'], ['sec/c_lake.webp', '새벽의 호수공원'],
-  ['sec/c_park.webp', '중앙공원'], ['sec/c_arbor.webp', '수목원 가는 길'], ['sec/c_msq.webp', '메타 스퀘어 주변'], ['sec/c_s51.webp', '5-1 스마트시티'], ['sec/c_lib.webp', '금강과 이응다리'], ['sec/c_gov.webp', '호수 건너 정부청사 방면']];
-$('#momGrid').innerHTML = MOM.map(([s, c]) => `<figure><img src="${s}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+const MOM = [['m_fountain', '호수공원 분수', 'Sejong_lake_park_190609_02.jpg'], ['m_stage', '호수 위 무대섬', 'Sejong_lake_park_190609_07.jpg'], ['m_shore', '호수공원 물가', 'Sejong_lake_park_190609_10.jpg'], ['m_pavilion', '호수공원 정자', 'Sejong_lake_park_190609_16.jpg'], ['m_deck', '호수공원 습지 데크길', 'Sejong_lake_park_190609_14.jpg'], ['m_arbsign', '국립세종수목원 입구', '국립세종수목원2.jpg'],
+  ['m_wetland', '수목원의 겨울 습지', '국립세종수목원4.jpg'], ['m_lib', '국립세종도서관', 'Sejong_National_Library.jpg'], ['m_libhall', '도서관 로비', 'Sejong_National_Library(Main_Hall).jpg'], ['m_govgate', '정부세종청사 정문', 'Government_Complex_Sejong_20190611_Main_Entrance.jpg'], ['m_gov', '정부세종청사', 'Government_Complex_Sejong_20190611_03.jpg'], ['m_hannuri', '한누리대로', 'Hannuridaero_BRT.jpg']];
+$('#momGrid').innerHTML = MOM.map(([f, c, src]) => `<figure><a href="${CM + encodeURIComponent(src)}" target="_blank" rel="noopener"><img src="sec/${f}.webp" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
 /* ---------- actions ---------- */
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) { e.preventDefault(); ACT[b.dataset.a](); } });
